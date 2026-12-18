@@ -375,7 +375,7 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.classList.remove('hide');cl
 const save=()=>window.claude?.hot?.snapshot?.(()=>S);
 function setAI(m){S.ai=m;const e=$('aim');e.textContent=m==='live'?'AI thật · đang chạy':m==='demo'?'AI: chế độ demo (offline)':'AI: chưa gọi';e.classList.toggle('live',m==='live')}
 async function ai(task,data){
-try{const c=new AbortController();const t=setTimeout(()=>c.abort(),20000);
+try{const c=new AbortController();const t=setTimeout(()=>c.abort(),60000);
 const r=await fetch('api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,data}),signal:c.signal});clearTimeout(t);
 if(!r.ok)throw 0;const j=await r.json();if(!j||j.error)throw 0;setAI('live');return j}catch(e){setAI('demo');return null}}
 function profile(){return {name:me().n,school:$('fschool').value,now:$('fnow').value,strengths:S.str,weaknesses:S.weak,interests:S.int,wants:$('fwant').value}}
