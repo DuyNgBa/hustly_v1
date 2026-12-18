@@ -33,7 +33,7 @@ async function callGemini(prompt, key) {
         generationConfig: { responseMimeType: 'application/json', temperature: 0.6 }
       })
     });
-    if (r.status === 404) { last = `model ${model} not found`; continue; }
+    if (r.status === 404 || r.status === 429 || r.status >= 500) { last = `${model}: HTTP ${r.status}`; continue; }
     const j = await r.json();
     if (!r.ok) throw new Error(j.error && j.error.message ? j.error.message : `HTTP ${r.status}`);
     const text = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts.map(p => p.text || '').join('');
