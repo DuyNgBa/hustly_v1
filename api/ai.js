@@ -1,4 +1,4 @@
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean);
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
 
 const PROMPTS = {
   match: (d) => `Bạn là AI ghép đội thi của nền tảng hustlyspace dành cho sinh viên Việt Nam.
